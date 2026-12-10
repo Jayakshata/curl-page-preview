@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curl — Someone's home</title>
+<meta name="description" content="Meet Curl, a small pearl drop with a glowing curl, living in a little house on your phone. Tell him once. He keeps it.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23121417'/%3E%3Crect x='10' y='11' width='4' height='10' rx='2' fill='%237ff0ff'/%3E%3Crect x='18' y='11' width='4' height='10' rx='2' fill='%237ff0ff'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex"><!-- a concept for review: take this line out on the day it goes live -->
+<!-- Curl's site, build 4, "His house" (9 Dec 2026), round 2: the door unlocks, we go in, he is on the sofa playing,
+     turns and waves, and shows us what he can do round his house. Not live; every word is a draft, waiting for a yes.
+     Run from the repo root: python3 -m http.server 8116 --bind 127.0.0.1, open http://127.0.0.1:8116/curl-site/house/
+     shortcut: the base below lets the app's own house (home.js), Curl and his wardrobe load unchanged, so this page
+     needs the repo's folders as they are, two folders up (so every address after the base starts from the app's home
+     folder; ../preview.sh copies them for a link); before going live, copy them into one folder and drop the base. -->
+<base href="../../nith-design-system/companion/home/">
+<link rel="stylesheet" href="../../../curl-site/house/house.css">
+<script type="importmap">
+  { "imports": { "three": "../web/vendor/three/three.module.min.js", "three/addons/": "../web/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="grade" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+<div class="dip" aria-hidden="true"></div>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-mark">Curl</div>
+  <div class="loader-line"><i id="loader-fill"></i></div>
+  <div class="loader-pct"><span id="loader-pct">0</span>%</div>
+</div>
+
+<header class="nav">
+  <button class="wordmark" data-go="0" aria-label="Curl, back to the start">Curl<span>by ΛNITΛ</span></button>
+  <nav class="nav-links" aria-label="Rooms">
+    <button data-go="2">Meet</button>
+    <button data-go="3">What he can do</button>
+    <button data-go="6">Memory</button>
+    <button data-go="8">Wardrobe</button>
+    <button data-go="10">Privacy</button>
+  </nav>
+  <button class="pill" data-go="11">Get Curl</button>
+</header>
+
+<ol class="rail" aria-label="His house"></ol>
+<div class="walking" aria-hidden="true"><span class="dot"></span><span id="walking-to"></span></div>
+<div id="tags" aria-hidden="true"></div>
+
+<main>
+  <!-- 0 · the front door, locked -->
+  <section class="ch" data-side="center">
+    <div class="copy hero">
+      <p class="eyebrow">Curl · by ΛNITΛ</p>
+      <h1><span>Someone's home.</span></h1>
+      <p class="lede">A little house on your phone, and the one who lives in it.</p>
+      <p class="cue"><i></i>Scroll to come in</p>
+    </div>
+  </section>
+
+  <!-- 1 · in, behind the sofa: he is playing -->
+  <section class="ch" data-side="left">
+    <div class="copy low">
+      <p class="eyebrow"><b>01</b>Living room</p>
+      <h2><span>Shh.</span><span>He's winning.</span></h2>
+    </div>
+  </section>
+
+  <!-- 2 · round to the front: he waves -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>02</b>Hello</p>
+      <h2><span>Meet Curl.</span></h2>
+      <p class="lede">A small pearl drop with a glowing curl. He lives in this house, and the house lives on your phone. Hold to talk; he'll remember.</p>
+    </div>
+    <div class="phone"><div class="screen"><video muted playsinline loop preload="none" src="../../../curl-site/house/media/home.mp4"></video></div><p class="phone-cap">The app's Home, as it is today</p></div>
+  </section>
+
+  <!-- 3 · his desk -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>03</b>Study</p>
+      <h2><span>Let's see what</span><span>he can do.</span></h2>
+      <p class="lede">Everything he does sits in one ring on your phone: your day, his memory of you, what he noticed, what's connected.</p>
+    </div>
+    <div class="phone"><div class="screen"><video muted playsinline loop preload="none" src="../../../curl-site/house/media/ring.mp4"></video></div><p class="phone-cap">His command centre</p></div>
+  </section>
+
+  <!-- 4 · he types -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>04</b>Talk · Type</p>
+      <h2><span>Talk. Type.</span><span>He answers.</span></h2>
+      <p class="lede">Say it out loud, or type it when you can't talk. The longer you talk, the less you explain.</p>
+    </div>
+    <div class="phone"><div class="screen app chat">
+      <div class="app-top"><span class="app-back">‹</span><b>Curl</b><span class="app-dot"></span></div>
+      <div class="msgs">
+        <p class="msg me">Mum's birthday is Friday.</p>
+        <p class="msg typing"><i></i><i></i><i></i></p>
+        <p class="msg him">Friday! I'll remind you on Thursday, so there's time for a cake.</p>
+        <p class="msg me late">Chocolate. Always chocolate.</p>
+        <p class="msg him later">Noted. Chocolate, always. 🎂</p>
+      </div>
+      <div class="app-bar"><span>Message</span><i></i></div>
+    </div></div>
+  </section>
+
+  <!-- 5 · a call -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>05</b>Video call</p>
+      <h2><span>Call him.</span><span>Show him what you see.</span></h2>
+      <p class="lede">He looks, then tells you what he thinks.</p>
+    </div>
+    <div class="phone"><div class="screen app call">
+      <img class="call-him" src="../phone/her-hello.png" alt="">
+      <div class="call-top"><b>Curl</b><span class="call-time">0:12</span></div>
+      <div class="call-you" aria-label="Your camera: the cake you are showing him">
+        <svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#1a1620"/><ellipse cx="45" cy="96" rx="34" ry="8" fill="#2a2430"/>
+          <rect x="15" y="62" width="60" height="32" rx="6" fill="#5a3426"/><rect x="15" y="62" width="60" height="9" rx="4" fill="#f3e6da"/>
+          <g fill="#ffd98a"><rect x="29" y="46" width="4" height="16" rx="1"/><rect x="43" y="44" width="4" height="18" rx="1"/><rect x="57" y="46" width="4" height="16" rx="1"/></g>
+          <g fill="#ffb347" class="flame"><ellipse cx="31" cy="42" rx="2.6" ry="4.2"/><ellipse cx="45" cy="40" rx="2.6" ry="4.2"/><ellipse cx="59" cy="42" rx="2.6" ry="4.2"/></g></svg>
+      </div>
+      <div class="call-bar"><i class="mute"></i><i class="flip"></i><i class="end"></i></div>
+    </div></div>
+  </section>
+
+  <!-- 6 · the kitchen -->
+  <section class="ch" data-side="left">
+    <div class="copy">
+      <p class="eyebrow"><b>06</b>Kitchen</p>
+      <h2><span>Tell him once.</span><span>He keeps it.</span></h2>
+      <p class="lede">Filter coffee, less sugar. Tell him about your week once, and the next talk starts where the last one stopped.</p>
+    </div>
+  </section>
+
+  <!-- 7 · the gym -->
+  <section class="ch" data-side="right">
+    <div class="copy">
+      <p class="eyebrow"><b>07</b>Gym</p>
+      <h2><span>Everything you say</span><span>has a place.</span></h2>
+      <p class="lede">Badminton on Saturdays? That goes in the gym. Watch a new memory draw itself in.</p>
+    </div>
+  </section>
+
+  <!-- 8 · the dressing room -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>08</b>Dressing room</p>
+      <h2><span>Dress him.</span></h2>
+      <p class="lede">Pick a piece and he's wearing it. Sparks come from time together, never from your wallet.</p>
+    </div>
+    <div class="phone"><div class="screen app ward">
+      <div class="ward-top"><span>✕</span><b>His wardrobe</b><span class="spark">✦ 240</span></div>
+      <div class="ward-tabs"><i class="on">Hats</i><i>Tops</i><i>Glasses</i><i>Onesies</i><i>Bags</i></div>
+      <div class="ward-grid"></div>
+      <p class="ward-note">Earned, never bought.</p>
+    </div></div>
+  </section>
+
+  <!-- 9 · the bedroom -->
+  <section class="ch" data-side="right">
+    <div class="copy">
+      <p class="eyebrow"><b>09</b>Bedroom</p>
+      <h2><span>He keeps a diary.</span><span>You can read it.</span></h2>
+      <p class="lede">With his own sketches, behind Face ID if you like. At night he sleeps on your day, and dreams.</p>
+    </div>
+  </section>
+
+  <!-- 10 · yours -->
+  <section class="ch" data-side="left" data-phone>
+    <div class="copy">
+      <p class="eyebrow"><b>10</b>Yours</p>
+      <h2><span>All he knows.</span><span>Read it. Erase it.</span></h2>
+      <p class="lede">He reads only what you switch on. Everything he keeps about you is on one page. Never sold, never used for ads.</p>
+    </div>
+    <div class="phone"><div class="screen"><video muted playsinline loop preload="none" src="../../../curl-site/house/media/health.mp4"></video></div><p class="phone-cap">You choose, one switch at a time</p></div>
+  </section>
+
+  <!-- 11 · out of the front door -->
+  <section class="ch" data-side="center">
+    <div class="copy finale">
+      <h2 class="big"><span>Curl.</span></h2>
+      <p class="lede">The longer you talk, the less you explain.</p>
+      <div class="cta">
+        <span class="store" aria-disabled="true"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M16.5 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM14 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          <span><small>Arriving on the</small>App Store</span></span>
+        <span class="fine">Free, with nothing to buy · For adults, 18 and over</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-mark">Curl<span>by ΛNITΛ</span></div>
+    <p>Curl is an AI, not a person, and he says so.</p>
+    <p class="small">© 2026 ANITA — Artificial Neuro Intelligence Technologies Pvt Ltd, India · aneeta.ai</p>
+  </div>
+</footer>
+
+<script type="module" src="../../../curl-site/house/house.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curl — the longer you talk, the less you explain</title>
+<meta name="description" content="Curl is a small pearl drop who lives on your phone. The longer you talk, the less you explain. Concept, not live.">
+<meta name="theme-color" content="#E8E4DD">
+<meta name="robots" content="noindex"><!-- a concept for review: take this line out on the day it goes live -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23121417'/%3E%3Crect x='10' y='11' width='4' height='10' rx='2' fill='%237ff0ff'/%3E%3Crect x='18' y='11' width='4' height='10' rx='2' fill='%237ff0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+<!-- shortcut: the app's own Curl, his wardrobe and three.js are loaded from the repo, two folders up (preview.sh copies them for a link), gather them into this folder before it goes live -->
+<script type="importmap">{ "imports": {
+  "three": "../../nith-design-system/companion/web/vendor/three/three.module.min.js",
+  "three/addons/": "../../nith-design-system/companion/web/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div class="studio" aria-hidden="true"></div>
+
+<!-- the big word stands behind him: the canvas above it is see-through, so he covers part of it -->
+<div class="poster" id="poster" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<canvas id="stage" aria-label="Curl. Tap him, or press and hold for a cuddle."></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Curl<small>by ΛNITΛ</small></a>
+  <span class="mark" aria-hidden="true"><i></i><i></i></span>
+  <nav><a href="#meet">Meet</a><a href="#does">What he does</a><a href="#wardrobe">Wardrobe</a><a href="#yours">Privacy</a><button type="button" class="lights" id="lights" aria-pressed="true">Lights</button><a class="pill" href="#get">Get Curl</a></nav>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters">
+  <a href="#top" title="Curl"></a><a href="#meet" title="Meet him"></a><a href="#does" title="What he does"></a><a href="#wardrobe" title="Wardrobe"></a>
+  <a href="#night" title="His diary"></a><a href="#yours" title="Yours"></a><a href="#get" title="Get Curl"></a>
+</nav>
+
+<!-- Each section is one screen of scroll. Its pane stays on the screen while it is that chapter's turn. Every word is a draft, waiting for a yes. -->
+<main>
+  <h1 class="hidden">Curl. The longer you talk, the less you explain.</h1>
+
+  <section class="ch" id="top"><div class="pane">
+    <p class="about">A pearl drop with a glowing curl.<br>He lives on your phone.<br>What he knows, you can read and erase.<span>Curl is an AI, not a person.</span></p>
+
+    <!-- what he does with what you tell him: listens, finds its place, keeps it -->
+    <aside class="card" id="card" aria-live="polite" hidden>
+      <header><i class="dot"></i><b id="cardState">Listening</b><time id="cardTime">00:00</time></header>
+      <p class="said" id="cardSaid"></p>
+      <div class="wave" id="wave"></div>
+      <ol class="steps">
+        <li data-step="heard">Heard you</li>
+        <li data-step="placed">It goes in <b id="cardKind"></b></li>
+        <li data-step="kept">Kept. Yours to read, or erase.</li>
+      </ol>
+      <p class="reply" id="cardReply"></p>
+      <button type="button" class="erase" id="erase" hidden>Erase it</button>
+    </aside>
+
+    <div class="copy right tell">
+      <h2>The longer you talk, the less you explain.</h2>
+      <form id="form" autocomplete="off">
+        <label class="hidden" for="say">Tell him something</label>
+        <input id="say" maxlength="90" placeholder="Tell him something">
+        <button type="submit">Tell</button>
+      </form>
+      <div class="chips" id="chips">
+        <button type="button">Mum's birthday is Friday.</button>
+        <button type="button">I'm off sugar this month.</button>
+        <button type="button">Badminton on Saturdays.</button>
+      </div>
+      <p class="fine">A preview. What you type stays on this page.</p>
+    </div>
+    <p class="cue"><i></i>Scroll</p>
+  </div></section>
+
+  <section class="ch" id="meet"><div class="pane"><div class="copy left">
+    <p class="eyebrow"><b>01</b>Meet him</p>
+    <h2>A small pearl drop with a glowing curl.</h2>
+    <p class="lede">He lives in a little house on your phone. Hold to talk.</p>
+    <p class="hint"><i></i>Tap him. Press and hold for a cuddle.</p>
+  </div></div></section>
+
+  <section class="ch" id="does"><div class="pane"><div class="copy right">
+    <p class="eyebrow"><b>02</b>What he does</p>
+    <ul class="acts" id="acts">
+      <li><button type="button" data-clip="talk" data-word="TALK">Talk to him.</button><p>Say it out loud. He answers out loud.</p></li>
+      <li><button type="button" data-clip="type" data-word="TYPE">Type to him.</button><p>Type it when you can't talk. He answers either way.</p></li>
+      <li><button type="button" data-clip="look_around" data-word="CALL">Call him.</button><p>Show him what you see. He looks, then tells you what he thinks.</p></li>
+    </ul>
+  </div></div></section>
+
+  <section class="ch" id="wardrobe"><div class="pane"><div class="copy left">
+    <p class="eyebrow"><b>03</b>Wardrobe</p>
+    <h2>Dress him.</h2>
+    <p class="lede">Pick a piece and he's wearing it. Sparks come from time together, never from your wallet.</p>
+    <div class="looks" id="looks"></div>
+  </div></div></section>
+
+  <section class="ch" id="night"><div class="pane"><div class="copy right">
+    <p class="eyebrow"><b>04</b>His diary</p>
+    <h2>He keeps a diary.<br>You can read it.</h2>
+    <p class="lede">With his own sketches, behind Face ID if you like. At night he sleeps on your day, and dreams.</p>
+  </div></div></section>
+
+  <section class="ch" id="yours"><div class="pane"><div class="copy left">
+    <p class="eyebrow"><b>05</b>Yours</p>
+    <h2>All he knows.<br>Read it. Erase it.</h2>
+    <ul class="facts">
+      <li>He reads only what you switch on.</li>
+      <li>Everything he keeps about you is on one page.</li>
+      <li>Never sold, never used for ads.</li>
+    </ul>
+  </div></div></section>
+
+  <section class="ch" id="get"><div class="pane"><div class="copy centre">
+    <h2>He starts knowing nothing.<br>In a month he knows you.</h2>
+    <span class="store" aria-disabled="true"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M16.5 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM14 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+      <span><small>Arriving on the</small>App Store</span></span>
+    <p class="fine">Free, with nothing to buy · For adults, 18 and over</p>
+    <a class="inside" href="../house/">Or step into his house <span aria-hidden="true">→</span></a>
+  </div></div></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">Curl<span>by ΛNITΛ</span></div>
+  <p>Curl is an AI, not a person, and he says so.</p>
+  <p class="small">© 2026 ANITA — Artificial Neuro Intelligence Technologies Pvt Ltd, India · aneeta.ai</p>
+</footer>
+
+<div class="loader" id="loader" aria-hidden="true"><i id="bar"></i><span id="pct">0</span></div>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
